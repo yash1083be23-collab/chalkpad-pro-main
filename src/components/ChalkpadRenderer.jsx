@@ -245,38 +245,7 @@ function ChalkpadRenderer({ pageName, onViewChange }) {
     };
   }, [html, loading, pageName, onViewChange]);
 
-  if (loading) {
-    return (
-      <div style={{
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        backgroundColor: '#0b0f19',
-        color: '#f3f4f6',
-        fontFamily: 'system-ui, sans-serif'
-      }}>
-        <div style={{
-          width: '50px',
-          height: '50px',
-          border: '4px solid rgba(99, 102, 241, 0.1)',
-          borderTop: '4px solid #6366f1',
-          borderRadius: '50%',
-          animation: 'spin 1s linear infinite',
-          marginBottom: '20px'
-        }} />
-        <style dangerouslySetInnerHTML={{__html: `
-          @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-          }
-        `}} />
-        <h3>Loading Chalkpad Pro Clone...</h3>
-        <p style={{ color: '#9ca3af', marginTop: '8px' }}>Rendering college portal layout</p>
-      </div>
-    );
-  }
+  
 
   return (
     <div ref={containerRef} dangerouslySetInnerHTML={{ __html: html }} />
