@@ -1,0 +1,269 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="X-UA-Compatible" content="chrome=IE8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Authenticate Your Account - Chitkara University</title>
+<link rel="shortcut icon" type="image/x-icon" href="https://cuiet.codebrigade.in/faviconCB.ico">
+<link href="https://cuiet.codebrigade.in/css/style.css" rel="stylesheet" type="text/css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .logout-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    padding: 15px 25px;
+    z-index: 100;
+  }
+  .logout-btn {
+    background: #3b5998;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .logout-btn:hover { background: #2d4373; }
+  .logout-btn svg { width: 16px; height: 16px; fill: #fff; }
+
+  .otp-container {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    padding: 50px 60px;
+    max-width: 520px;
+    width: 90%;
+    text-align: center;
+  }
+  .lock-icon { margin-bottom: 20px; }
+  .lock-body {
+    width: 80px;
+    height: 60px;
+    background: linear-gradient(135deg, #4A90D9, #357ABD);
+    border-radius: 10px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lock-shackle {
+    width: 40px;
+    height: 30px;
+    border: 6px solid #a0a0a0;
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    margin: 0 auto -2px;
+    background: transparent;
+  }
+  .lock-keyhole {
+    width: 14px;
+    height: 14px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    position: relative;
+  }
+  .lock-keyhole::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 4px;
+    width: 6px;
+    height: 10px;
+    background: #1a1a2e;
+    border-radius: 0 0 3px 3px;
+  }
+  .stars-badge {
+    background: linear-gradient(135deg, #f5a623, #f7c948);
+    border-radius: 8px;
+    padding: 6px 16px;
+    display: inline-flex;
+    gap: 4px;
+    margin-top: 10px;
+    margin-bottom: 24px;
+  }
+  .stars-badge span { color: #fff; font-size: 22px; line-height: 1; }
+
+  .otp-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 24px;
+  }
+  .otp-message {
+    background: #eafaf1;
+    border: 1px solid #a3d9b1;
+    border-radius: 6px;
+    padding: 12px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: #2c3e50;
+  }
+  .otp-message .check-icon {
+    width: 22px; height: 22px;
+    background: #27ae60;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .otp-message .check-icon svg { width: 14px; height: 14px; fill: #fff; }
+  .form-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .form-label .required { color: #e74c3c; }
+  #otpInput {
+    width: 260px; height: 42px;
+    border: 1px solid #ccd0d5;
+    border-radius: 4px;
+    font-size: 18px;
+    text-align: center;
+    letter-spacing: 8px;
+    padding: 0 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    margin: 0 auto;
+    display: block;
+  }
+  #otpInput:focus {
+    border-color: #4A90D9;
+    box-shadow: 0 0 0 2px rgba(74,144,217,0.15);
+  }
+  .resend-link {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 24px;
+    color: #4A90D9;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    font-family: inherit;
+  }
+  .resend-link:hover { color: #357ABD; }
+  .resend-link:disabled { color: #999; cursor: not-allowed; text-decoration: none; }
+  .submit-btn {
+    background: #5b7ea1;
+    color: #fff;
+    border: none;
+    padding: 12px 60px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .submit-btn:hover { background: #4a6d8c; }
+  .submit-btn:active { background: #3d5a73; }
+  .resend-success {
+    color: #27ae60;
+    font-size: 13px;
+    margin-top: 8px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="logout-bar">
+  <a href="https://cuiet.codebrigade.in/loginManager/logout" class="logout-btn">
+    <svg viewBox="0 0 24 24"><path d="M10 9V5l-7 7 7 7v-4h9V9h-9zm6-7H8c-1.1 0-2 .9-2 2v4h2V4h8v16h-8v-4H6v4c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    Logout
+  </a>
+</div>
+
+<div class="otp-container">
+  <div class="lock-icon">
+    <div class="lock-shackle"></div>
+    <div class="lock-body">
+      <div class="lock-keyhole"></div>
+    </div>
+    <div class="stars-badge">
+      <span>&#10033;</span>
+      <span>&#10033;</span>
+      <span>&#10033;</span>
+      <span>&#10033;</span>
+      <span>&#10033;</span>
+    </div>
+  </div>
+
+  <h2 class="otp-title">Two-Factor Authentication</h2>
+
+  <div class="otp-message">
+    <div class="check-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+    </div>
+    <span id="otpEmailMsg">An OTP has been sent to your registered email address.</span>
+  </div>
+
+  <form id="otpForm" method="post" action="">
+    <div class="form-label">Enter OTP<span class="required">*</span></div>
+    <input type="text" id="otpInput" name="otp" maxlength="4" autocomplete="off" autofocus />
+    <button type="button" id="resendBtn" class="resend-link">Resend OTP</button>
+    <div id="resendSuccess" class="resend-success">OTP resent successfully!</div>
+    <br/>
+    <button type="submit" class="submit-btn">Submit</button>
+  </form>
+</div>
+
+<script>
+  // Display masked email if available
+  if (window.__otpMaskedEmail) {
+    document.getElementById('otpEmailMsg').textContent =
+      'An OTP has been sent to your registered email address ' + window.__otpMaskedEmail + '.';
+  }
+
+  // Resend OTP handler
+  document.getElementById('resendBtn').addEventListener('click', function() {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    document.getElementById('resendSuccess').style.display = 'none';
+
+    fetch('/api/send-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' } })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.success) {
+          window.__otpToken = data.token;
+          document.getElementById('resendSuccess').style.display = 'block';
+          setTimeout(function() { document.getElementById('resendSuccess').style.display = 'none'; }, 3000);
+        } else {
+          alert('Failed to resend OTP: ' + (data.error || 'Unknown error'));
+        }
+        btn.disabled = false;
+        btn.textContent = 'Resend OTP';
+      })
+      .catch(function(err) {
+        alert('Failed to resend OTP.');
+        btn.disabled = false;
+        btn.textContent = 'Resend OTP';
+      });
+  });
+</script>
+
+</body>
+</html>

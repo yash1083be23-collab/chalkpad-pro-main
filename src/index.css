@@ -1,0 +1,7 @@
+/* Bare minimum global styles to keep Chalkpad Pro original styling intact */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
